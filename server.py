@@ -1,12 +1,12 @@
 from flask import Flask, render_template, request
-from SentimentAnalysis.sentiment_analysis import sentiment_analyzer
+from EmotionDetection.emotion_detection import emotion_detector
 
 app = Flask("Emotion Detection")
 
 @app.route("/emotionDetector")
 def sent_detector():
     text_to_analyze = request.args.get('textToAnalyze')
-    response = sentiment_analyzer(text_to_analyze)
+    response = emotion_detector(text_to_analyze)
     
     dominant_emotion = response.get("dominant_emotion")
     if dominant_emotion is None:
